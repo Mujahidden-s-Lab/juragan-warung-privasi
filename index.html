@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi Juragan Warung</title>
+<meta name="description" content="Data apa yang dipakai game Juragan Warung, untuk apa, dan pilihan yang kamu punya.">
+<meta name="theme-color" content="#a32a17">
+<link rel="icon" href="img/business_warung_kopi.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("font/Baloo2.ttf") format("truetype"); font-weight: 400 800; font-display: swap; }
+  :root {
+    --tinta: #3a2417; --cabai: #c93a22; --cabai-tua: #a32a17; --kunyit: #f2a81d; --santan: #fbefd9;
+    --santan-tua: #e8d3ae; --daun: #22513b; --toska: #1f626d; --kertas: #fff6e5; --genteng: #96401f;
+    --garis: 48px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--tinta); background: var(--kertas); font: 500 1.0625rem/1.6 "Baloo 2", system-ui, sans-serif; }
+  .isi { width: min(100% - 2.5rem, 46rem); margin-inline: auto; }
+  h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
+  h2 { font-size: 1.75rem; font-weight: 800; }
+  a { color: var(--cabai-tua); text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--toska); outline-offset: 3px; border-radius: 4px; }
+
+  /* Tenda warung: garis tegak dengan tepi melengkung. */
+  .tenda { position: relative; z-index: 1; height: 44px; background: repeating-linear-gradient(90deg, var(--cabai) 0 var(--garis), var(--santan) var(--garis) calc(2 * var(--garis))); }
+  .tenda::after { content: ""; position: absolute; inset: 100% 0 auto; height: 24px;
+    background-image: radial-gradient(circle at 24px 0, var(--cabai-tua) 23.5px, transparent 24px), radial-gradient(circle at 72px 0, var(--santan-tua) 23.5px, transparent 24px);
+    background-size: 96px 24px; }
+
+  .muka { background: repeating-conic-gradient(from 0deg at 50% 75%, #f6bc4a 0 11.25deg, var(--kunyit) 0 22.5deg); border-bottom: 4px solid var(--tinta); text-align: center; padding: 3.5rem 1.25rem 7rem; }
+  .muka img { display: block; width: min(17rem, 66vw); height: auto; margin: 0 auto 1.25rem; }
+  .papan { display: inline-block; padding: .7rem 1.6rem .55rem; color: var(--santan); background: var(--toska); border: 3px solid var(--tinta); border-radius: 12px; box-shadow: inset 0 0 0 4px var(--toska), inset 0 0 0 6px var(--santan), 0 5px 0 var(--tinta); }
+  .papan h1 { font-size: clamp(1.6rem, 6.5vw, 2.4rem); font-weight: 800; }
+  .papan p { margin: .1rem 0 0; font-size: 1rem; }
+
+  /* Balon cerita, seperti dialog di dalam game. */
+  .kakek { position: relative; display: grid; grid-template-columns: 14rem 1fr; margin-top: -4rem; background: #fff; border: 3px solid var(--tinta); border-radius: 18px; box-shadow: 0 5px 0 var(--tinta); overflow: hidden; }
+  .kakek img { display: block; width: 100%; height: auto; align-self: end; }
+  .kakek::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 14rem; background: var(--kunyit); }
+  .kakek > * { position: relative; }
+  .balon { align-self: center; padding: 1.25rem 1.5rem; }
+  .balon h2 { font-size: 1.2rem; color: var(--cabai-tua); }
+  .balon ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+  .balon li + li { margin-top: .35rem; }
+  .balon li::marker { color: var(--kunyit); }
+
+  section { margin-top: 3.5rem; }
+  section > p { max-width: 64ch; margin: .6rem 0 0; }
+
+  .laci { display: flex; gap: 1.5rem; align-items: center; margin-top: 3.5rem; padding: 1.5rem 1.75rem; color: var(--santan); background: var(--daun); border-radius: 18px; }
+  .laci img { width: 9rem; height: auto; flex: none; align-self: end; margin: 0 0 -1.5rem -.75rem; }
+  .laci p { margin: .4rem 0 0; }
+
+  .gulir { overflow-x: auto; margin-top: 1.25rem; border: 3px solid var(--tinta); border-radius: 14px; background: #fff; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: .7rem 1rem; text-align: left; vertical-align: top; }
+  thead th { color: var(--santan); background: var(--genteng); font-weight: 700; line-height: 1.25; }
+  tbody th { font-weight: 700; width: 24%; }
+  tbody tr + tr { border-top: 2px solid var(--santan-tua); }
+
+  dl { margin: 1.1rem 0 0; }
+  dl div { display: grid; grid-template-columns: 12rem 1fr; gap: 1.25rem; padding: .8rem 0; border-top: 2px solid var(--santan-tua); }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+
+  .kaki { margin-top: 4.5rem; padding: 0 0 2rem; color: var(--santan); background: linear-gradient(var(--kertas) 5.5rem, var(--tinta) 5.5rem, var(--tinta) calc(5.5rem + 4px), var(--genteng) 0); }
+  .kaki .isi { display: flex; gap: 2rem; align-items: end; }
+  .kaki img { width: 12rem; height: auto; flex: none; }
+  .kaki h2 { font-size: 1.4rem; }
+  .kaki p { margin: .3rem 0 0; }
+  .kaki a { color: #ffd978; font-weight: 700; overflow-wrap: anywhere; }
+
+  @media (max-width: 38rem) {
+    .muka { background: #e8743a url("img/bg_jakarta.svg") center 78% / cover; padding-bottom: 7.5rem; }
+    .kakek { grid-template-columns: 1fr; margin-top: -6rem; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+    .kakek::before { content: none; }
+    .kakek img { width: 11rem; margin: 0 auto -3px; }
+    .balon { background: #fff; border: 3px solid var(--tinta); border-radius: 18px; box-shadow: 0 5px 0 var(--tinta); }
+    .laci { display: block; padding: 1.25rem; }
+    .laci img { display: none; }
+    dl div { grid-template-columns: 1fr; gap: .1rem; }
+    /* Tabel jadi daftar, supaya tidak perlu digeser ke samping. */
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody, tr, tbody th, td { display: block; width: auto; }
+    tbody th { padding-bottom: 0; }
+    td { padding-block: .25rem; }
+    td:last-child { padding-bottom: .8rem; }
+    td::before { content: attr(data-dari) ": "; font-weight: 700; color: var(--genteng); }
+    .kaki .isi { gap: 1rem; flex-direction: column; align-items: start; }
+    .kaki img { width: 10rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="tenda"></div>
+  <div class="muka">
+    <img src="img/logo.svg" width="1080" height="817" alt="Juragan Warung">
+    <div class="papan">
+      <h1>Kebijakan Privasi</h1>
+      <p>Berlaku sejak 27 Desember 2026</p>
+    </div>
+  </div>
+</header>
+
+<main class="isi">
+  <div class="kakek">
+    <img src="img/kakek.svg" width="512" height="512" alt="Kakek memegang segelas kopi">
+    <div class="balon">
+      <h2>Intinya begini, Juragan</h2>
+      <ul>
+        <li>Kamu tidak perlu membuat akun. Kami tidak meminta email, nomor telepon, atau alamat.</li>
+        <li>Nama juragan dan progresmu disimpan di HP, tidak dikirim ke kami.</li>
+        <li>Iklan dan statistik permainan memakai layanan Google, yang mengumpulkan data dari perangkatmu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <p>Juragan Warung adalah game Android buatan Mujahidden's Lab ("kami"). Halaman ini menjelaskan data apa yang dipakai game, untuk apa, dan pilihan yang kamu punya.</p>
+  </section>
+
+  <div class="laci">
+    <img src="img/manager_warung_kopi.svg" width="512" height="512" alt="">
+    <div>
+      <h2>Yang tetap di HP-mu</h2>
+      <p>Nama juragan yang kamu ketik, progres permainan, dan pengaturan disimpan di penyimpanan aplikasi. Kalau pencadangan Android di HP kamu aktif, Android dapat ikut mencadangkannya ke akun Google milikmu. Kami tidak bisa melihatnya.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Yang dikumpulkan layanan Google</h2>
+    <p><strong>Google AdMob</strong> menampilkan iklan yang kamu pilih untuk ditonton. AdMob mengumpulkan dan membagikan data untuk iklan, analisis, dan pencegahan kecurangan. Iklan dapat disesuaikan dengan minatmu.</p>
+    <p><strong>Google Analytics untuk Firebase</strong> membantu kami memahami cara game dimainkan supaya bisa diperbaiki.</p>
+    <div class="gulir">
+      <table>
+        <thead><tr><th scope="col">Data</th><th scope="col">AdMob</th><th scope="col">Analytics</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Lokasi umum</th><td data-dari="AdMob">Alamat IP, yang bisa dipakai untuk memperkirakan lokasi umum perangkat</td><td data-dari="Analytics">Perkiraan lokasi umum, diturunkan dari alamat IP yang disamarkan</td></tr>
+          <tr><th scope="row">Pengenal</th><td data-dari="AdMob">Pengenal perangkat, misalnya ID iklan Android</td><td data-dari="Analytics">Pengenal pemasangan aplikasi dan ID iklan Android</td></tr>
+          <tr><th scope="row">Aktivitas</th><td data-dari="AdMob">Interaksi, misalnya membuka aplikasi, ketukan, dan menonton iklan</td><td data-dari="Analytics">Sesi, layar yang dibuka, dan kejadian permainan: usaha dibuka, manajer direkrut, prestige, pesanan, hadiah iklan, dan semacamnya</td></tr>
+          <tr><th scope="row">Diagnostik</th><td data-dari="AdMob">Log kerusakan dan kinerja aplikasi</td><td data-dari="Analytics">Tidak kami pakai untuk ini</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nama juragan tidak ikut dikirim. Data dikirim ke Google dalam keadaan terenkripsi. Penjelasan dari Google: <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a> dan <a href="https://policies.google.com/technologies/partner-sites">cara Google memakai data dari aplikasi mitra</a>.</p>
+  </section>
+
+  <section>
+    <h2>Pilihanmu</h2>
+    <dl>
+      <div><dt>Hapus atau reset ID iklan</dt><dd>Di pengaturan HP, biasanya di Google → Iklan. Setelah dihapus, iklan tidak lagi memakai ID itu untuk disesuaikan dengan minatmu.</dd></div>
+      <div><dt>Lewati iklan</dt><dd>Semua iklan hanya diputar kalau kamu menekan tombolnya.</dd></div>
+      <div><dt>Hapus data di HP</dt><dd>Hapus data aplikasi atau copot game. Progres akan hilang.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Izin aplikasi</h2>
+    <dl>
+      <div><dt>Internet dan status jaringan</dt><dd>Memuat iklan dan mengirim statistik.</dd></div>
+      <div><dt>ID iklan</dt><dd>Dipakai AdMob dan Analytics.</dd></div>
+      <div><dt>Notifikasi (opsional)</dt><dd>Mengingatkan saat hasil offline sudah penuh. Bisa dimatikan di Pengaturan game atau pengaturan HP.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Berapa lama data disimpan</h2>
+    <p>Data di HP tersimpan sampai kamu menghapusnya. Data yang dikumpulkan Google disimpan sesuai kebijakan dan pengaturan layanan Google.</p>
+  </section>
+
+  <section>
+    <h2>Anak-anak</h2>
+    <p>Game ini ditujukan untuk pemain berusia 13 tahun ke atas dan tidak dibuat khusus untuk anak-anak. Kalau kamu orang tua dan merasa anakmu memberikan data lewat game ini, hubungi kami.</p>
+  </section>
+
+  <section>
+    <h2>Kalau kebijakan ini berubah</h2>
+    <p>Versi terbaru dipasang di halaman ini beserta tanggal berlakunya.</p>
+  </section>
+</main>
+
+<footer class="kaki">
+  <div class="isi">
+    <img src="img/business_warung_kopi.svg" width="512" height="512" alt="">
+    <div>
+      <h2>Ada pertanyaan? Mampir saja.</h2>
+      <p>Mujahidden's Lab<br><a href="mailto:mujahiddenlab@gmail.com">mujahiddenlab@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
