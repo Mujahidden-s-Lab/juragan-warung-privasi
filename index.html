@@ -99,7 +99,7 @@
     <img src="img/logo.svg" width="1080" height="817" alt="Juragan Warung">
     <div class="papan">
       <h1>Kebijakan Privasi</h1>
-      <p>Berlaku sejak 27 Desember 2026</p>
+      <p>Berlaku sejak 31 Desember 2026</p>
     </div>
   </div>
 </header>
@@ -112,7 +112,7 @@
       <ul>
         <li>Kamu tidak perlu membuat akun. Kami tidak meminta email, nomor telepon, atau alamat.</li>
         <li>Nama juragan dan progresmu disimpan di HP, tidak dikirim ke kami.</li>
-        <li>Iklan dan statistik permainan memakai layanan Google, yang mengumpulkan data dari perangkatmu.</li>
+        <li>Iklan, statistik permainan, dan laporan error memakai layanan Google, yang mengumpulkan data dari perangkatmu.</li>
       </ul>
     </div>
   </div>
@@ -133,14 +133,15 @@
     <h2>Yang dikumpulkan layanan Google</h2>
     <p><strong>Google AdMob</strong> menampilkan iklan yang kamu pilih untuk ditonton. AdMob mengumpulkan dan membagikan data untuk iklan, analisis, dan pencegahan kecurangan. Iklan dapat disesuaikan dengan minatmu.</p>
     <p><strong>Google Analytics untuk Firebase</strong> membantu kami memahami cara game dimainkan supaya bisa diperbaiki.</p>
+    <p><strong>Firebase Crashlytics</strong> mengirim laporan saat game mengalami error, supaya kami tahu penyebabnya.</p>
     <div class="gulir">
       <table>
-        <thead><tr><th scope="col">Data</th><th scope="col">AdMob</th><th scope="col">Analytics</th></tr></thead>
+        <thead><tr><th scope="col">Data</th><th scope="col">AdMob</th><th scope="col">Firebase (Analytics dan Crashlytics)</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Lokasi umum</th><td data-dari="AdMob">Alamat IP, yang bisa dipakai untuk memperkirakan lokasi umum perangkat</td><td data-dari="Analytics">Perkiraan lokasi umum, diturunkan dari alamat IP yang disamarkan</td></tr>
-          <tr><th scope="row">Pengenal</th><td data-dari="AdMob">Pengenal perangkat, misalnya ID iklan Android</td><td data-dari="Analytics">Pengenal pemasangan aplikasi dan ID iklan Android</td></tr>
-          <tr><th scope="row">Aktivitas</th><td data-dari="AdMob">Interaksi, misalnya membuka aplikasi, ketukan, dan menonton iklan</td><td data-dari="Analytics">Sesi, layar yang dibuka, dan kejadian permainan: usaha dibuka, manajer direkrut, prestige, pesanan, hadiah iklan, dan semacamnya</td></tr>
-          <tr><th scope="row">Diagnostik</th><td data-dari="AdMob">Log kerusakan dan kinerja aplikasi</td><td data-dari="Analytics">Tidak kami pakai untuk ini</td></tr>
+          <tr><th scope="row">Lokasi umum</th><td data-dari="AdMob">Alamat IP, yang bisa dipakai untuk memperkirakan lokasi umum perangkat</td><td data-dari="Firebase">Perkiraan lokasi umum, diturunkan dari alamat IP yang disamarkan</td></tr>
+          <tr><th scope="row">Pengenal</th><td data-dari="AdMob">Pengenal perangkat, misalnya ID iklan Android</td><td data-dari="Firebase">Pengenal pemasangan aplikasi (keduanya) dan ID iklan Android (Analytics)</td></tr>
+          <tr><th scope="row">Aktivitas</th><td data-dari="AdMob">Interaksi, misalnya membuka aplikasi, ketukan, dan menonton iklan</td><td data-dari="Firebase">Sesi, layar yang dibuka, dan kejadian permainan: usaha dibuka, manajer direkrut, prestige, pesanan, hadiah iklan, dan semacamnya</td></tr>
+          <tr><th scope="row">Diagnostik</th><td data-dari="AdMob">Log kerusakan dan kinerja aplikasi</td><td data-dari="Firebase">Jejak error, kondisi aplikasi, dan info perangkat seperti model dan versi Android saat error terjadi (Crashlytics)</td></tr>
         </tbody>
       </table>
     </div>
@@ -159,7 +160,7 @@
   <section>
     <h2>Izin aplikasi</h2>
     <dl>
-      <div><dt>Internet dan status jaringan</dt><dd>Memuat iklan dan mengirim statistik.</dd></div>
+      <div><dt>Internet dan status jaringan</dt><dd>Memuat iklan, mengirim statistik dan laporan error.</dd></div>
       <div><dt>ID iklan</dt><dd>Dipakai AdMob dan Analytics.</dd></div>
       <div><dt>Notifikasi (opsional)</dt><dd>Mengingatkan saat hasil offline sudah penuh. Bisa dimatikan di Pengaturan game atau pengaturan HP.</dd></div>
     </dl>
@@ -167,7 +168,7 @@
 
   <section>
     <h2>Berapa lama data disimpan</h2>
-    <p>Data di HP tersimpan sampai kamu menghapusnya. Data yang dikumpulkan Google disimpan sesuai kebijakan dan pengaturan layanan Google.</p>
+    <p>Data di HP tersimpan sampai kamu menghapusnya. Laporan error disimpan Crashlytics selama 90 hari sebelum mulai dihapus. Data lain yang dikumpulkan Google disimpan sesuai kebijakan dan pengaturan layanan Google.</p>
   </section>
 
   <section>
